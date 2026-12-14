@@ -11,13 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            Schema::table('users', function (Blueprint $table) {
-            $table->enum('role', ['admin', 'pegawai', 'guest'])
-                    ->default('guest')
-                    ->after('email');
-            });
-        });
+        // Superseded by 2026_11_11_132913_add_role_to_users_table.
     }
 
     /**
@@ -25,8 +19,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn('role');
-        });
+        // Superseded by 2026_11_11_132913_add_role_to_users_table.
     }
 };
