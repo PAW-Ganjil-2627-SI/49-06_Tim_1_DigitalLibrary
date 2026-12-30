@@ -18,5 +18,12 @@ class DatabaseSeeder extends Seeder
             ['email' => 'staff@example.com'],
             ['name' => 'Staff', 'password' => 'password', 'role' => 'staff']
         );
+
+        $this->call([
+            BukuSeeder::class,
+            AreaSeeder::class,
+            MemberSeeder::class,
+            SupplierSeeder::class,
+        ]);
     }
 }
