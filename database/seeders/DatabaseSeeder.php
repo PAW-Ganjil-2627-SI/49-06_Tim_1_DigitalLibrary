@@ -9,21 +9,20 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        User::updateOrCreate(
-            ['email' => 'admin@example.com'],
-            ['name' => 'Admin', 'password' => 'password', 'role' => 'admin']
+        User::firstOrCreate(
+            ['email' => 'staff@example.com'],
+            [
+                'name' => 'Staff',
+                'password' => bcrypt('password'),
+                'role' => 'staff',
+            ]
         );
 
-        User::updateOrCreate(
-            
-            ['email' => 'staff@example.com'],
-            ['name' => 'Staff', 'password' => 'password', 'role' => 'staff']
-        ); 
         $this->call([
             MemberSeeder::class,
             SupplierSeeder::class,
             AreaSeeder::class,
             BukuSeeder::class,
-            ]);
-        }
+        ]);
     }
+}
