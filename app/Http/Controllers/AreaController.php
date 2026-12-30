@@ -4,19 +4,27 @@ namespace App\Http\Controllers;
 
 use App\Models\Area;
 use Illuminate\Http\Request;
+use App\Models\Supplier;
 
 class AreaController extends Controller
 {
-    public function index()
-    {
-        $areas = Area::latest()->get();
-        return view('area.index', compact('areas'));
-    }
+public function index()
+{
+    $rekapArea = Supplier::withCount('areas')
+        ->orderBy('nama_supplier')
+        ->get();
+
+    $areas = Area::latest()->get();
+
+    return view('area.index', compact('areas', 'rekapArea'));
+}
 
     public function create()
-    {
-        return view('area.create');
-    }
+{
+    $suppliers = Supplier::orderBy('nama_supplier')->get();
+
+    return view('area.create', compact('suppliers'));
+}
 
     public function store(Request $request)
     {
@@ -25,9 +33,11 @@ class AreaController extends Controller
     }
 
     public function edit(Area $area)
-    {
-        return view('area.edit', compact('area'));
-    }
+{
+    $suppliers = Supplier::orderBy('nama_supplier')->get();
+
+    return view('area.edit', compact('area', 'suppliers'));
+}
 
     public function update(Request $request, Area $area)
     {
@@ -48,6 +58,7 @@ class AreaController extends Controller
             'jenis'        => 'required|in:Meja Baca,Bilik Baca',
             'nomor_lantai' => 'required|integer|min:1|max:20',
             'status'       => 'required|in:Tersedia,Terpakai',
+            'supplier_id' => 'required|exists:suppliers,id',
         ]);
 
         $data['stopkontak'] = $request->boolean('stopkontak');

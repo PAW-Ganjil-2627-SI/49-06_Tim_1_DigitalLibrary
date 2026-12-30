@@ -46,4 +46,32 @@
         @endforelse
     </tbody>
 </table>
+<hr class="my-4">
+
+<h3 class="mb-3">Rekap Jumlah Area per Supplier</h3>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>No</th>
+            <th>Nama Supplier</th>
+            <th>Jumlah Area</th>
+        </tr>
+    </thead>
+    <tbody>
+        @forelse ($rekapArea as $supplier)
+            <tr>
+                <td>{{ $loop->iteration }}</td>
+                <td>{{ $supplier->nama_supplier }}</td>
+                <td>{{ $supplier->areas_count }}</td>
+            </tr>
+        @empty
+            <tr>
+                <td colspan="3" class="text-center">
+                    Belum ada data supplier
+                </td>
+            </tr>
+        @endforelse
+    </tbody>
+</table>
 @endsection

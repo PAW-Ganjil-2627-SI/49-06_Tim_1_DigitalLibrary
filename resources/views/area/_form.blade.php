@@ -24,6 +24,25 @@
 </div>
 
 <div class="mb-3">
+    <label class="form-label">Supplier</label>
+
+    <select name="supplier_id" class="form-select">
+        <option value="">-- Pilih Supplier --</option>
+
+        @foreach ($suppliers as $supplier)
+            <option value="{{ $supplier->id }}"
+                {{ old('supplier_id', $area->supplier_id ?? '') == $supplier->id ? 'selected' : '' }}>
+                {{ $supplier->nama_supplier }}
+            </option>
+        @endforeach
+    </select>
+
+    @error('supplier_id')
+        <div class="invalid-feedback">{{ $message }}</div>
+    @enderror
+</div>
+
+<div class="mb-3">
     <div class="form-check">
         <input type="checkbox" name="stopkontak" value="1" id="stopkontak" class="form-check-input"
                @checked(old('stopkontak', $area->stopkontak ?? false))>
