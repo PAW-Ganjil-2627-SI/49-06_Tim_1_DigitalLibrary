@@ -15,8 +15,15 @@ class DatabaseSeeder extends Seeder
         );
 
         User::updateOrCreate(
+            
             ['email' => 'staff@example.com'],
             ['name' => 'Staff', 'password' => 'password', 'role' => 'staff']
-        );
+        ); 
+        $this->call([
+            MemberSeeder::class,
+            SupplierSeeder::class,
+            AreaSeeder::class,
+            BukuSeeder::class,
+            ]);
+        }
     }
-}
