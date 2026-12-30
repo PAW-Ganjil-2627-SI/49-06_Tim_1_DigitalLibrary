@@ -9,7 +9,13 @@ class SupplierController extends Controller
 {
     public function index()
     {
-        $suppliers = Supplier::orderBy('id')->get();
+        $suppliers = Supplier::with('buku') 
+        ->when ($request->filled('area_id'), fn ($q) =>
+    $q->where('area_id', $request->area_id))
+    ->orderBy('id')->get();
+    $daftarArea = Area::orderby('jenis')->get();
+    return view('supplier.index',
+    compact('supplier', 'daftarArea'));
 
         return view('supplier.index', compact('suppliers'));
     }
